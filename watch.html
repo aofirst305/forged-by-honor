@@ -29,11 +29,11 @@ footer{text-align:center;padding:44px 24px;border-top:2px solid #c9a227;color:#9
 </header>
 
 <section>
-<div class="clip"><p class="num">Door 1</p><h2>Keep Your Record</h2><p>Keep your record, pay one bill. If it is not recorded, it did not happen — the rule the whole office runs on.</p><video controls preload="metadata" src="films/door-1-keep-your-record-film.mp4"></video></div>
+<div class="clip"><p class="num">Door 1</p><h2>Keep Your Record</h2><p>Keep your record, pay one bill. If it is not recorded, it did not happen — the rule the whole office runs on.</p><video controls preload="metadata" src="films/parts/door-1-keep-your-record-film-part01.mp4" data-playlist="films/parts/door-1-keep-your-record-film-part01.mp4,films/parts/door-1-keep-your-record-film-part02.mp4,films/parts/door-1-keep-your-record-film-part03.mp4,films/parts/door-1-keep-your-record-film-part04.mp4,films/parts/door-1-keep-your-record-film-part05.mp4,films/parts/door-1-keep-your-record-film-part06.mp4,films/parts/door-1-keep-your-record-film-part07.mp4"></video></div>
 
-<div class="clip"><p class="num">Door 2</p><h2>The Zone</h2><p>Mark the zone and wait at it. A line where price stopped, a box where price turned. Nothing happens except at the zone. Education only — nothing here is a trade call.</p><video controls preload="metadata" src="films/door-2-the-zone-film.mp4"></video></div>
+<div class="clip"><p class="num">Door 2</p><h2>The Zone</h2><p>Mark the zone and wait at it. A line where price stopped, a box where price turned. Nothing happens except at the zone. Education only — nothing here is a trade call.</p><video controls preload="metadata" src="films/parts/door-2-the-zone-film-part01.mp4" data-playlist="films/parts/door-2-the-zone-film-part01.mp4,films/parts/door-2-the-zone-film-part02.mp4,films/parts/door-2-the-zone-film-part03.mp4,films/parts/door-2-the-zone-film-part04.mp4,films/parts/door-2-the-zone-film-part05.mp4,films/parts/door-2-the-zone-film-part06.mp4,films/parts/door-2-the-zone-film-part07.mp4"></video></div>
 
-<div class="clip"><p class="num">Door 3</p><h2>The Dock</h2><p>Read the dock before you sign the dock. What the paper says is what binds you.</p><video controls preload="metadata" src="films/door-3-the-dock-film.mp4"></video></div>
+<div class="clip"><p class="num">Door 3</p><h2>The Dock</h2><p>Read the dock before you sign the dock. What the paper says is what binds you.</p><video controls preload="metadata" src="films/parts/door-3-the-dock-film-part01.mp4" data-playlist="films/parts/door-3-the-dock-film-part01.mp4,films/parts/door-3-the-dock-film-part02.mp4,films/parts/door-3-the-dock-film-part03.mp4,films/parts/door-3-the-dock-film-part04.mp4,films/parts/door-3-the-dock-film-part05.mp4,films/parts/door-3-the-dock-film-part06.mp4,films/parts/door-3-the-dock-film-part07.mp4"></video></div>
 
 <div class="clip"><p class="num">Door 4</p><h2>One Payment</h2><p>One payment, one folder, one matter. Isolate it, finish it, file the receipt.</p><p class="note">Film in production — this door opens as a full film, not a clip.</p></div>
 
@@ -46,4 +46,14 @@ footer{text-align:center;padding:44px 24px;border-top:2px solid #c9a227;color:#9
 </section>
 
 <footer>AO First &middot; THE STATION &middot; Education only. Nothing here is a trade call. Receipts, not claims.</footer>
+<script>
+document.querySelectorAll('video[data-playlist]').forEach(function(v){
+  var parts=v.getAttribute('data-playlist').split(','), i=0;
+  v.addEventListener('ended',function(){
+    i++;
+    if(i<parts.length){ v.src=parts[i]; v.play(); }
+    else { i=0; v.src=parts[0]; }
+  });
+});
+</script>
 </body></html>
